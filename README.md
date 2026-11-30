@@ -1,50 +1,64 @@
-# Building a DevOps CI/CD Pipeline Locally: GitHub, Jenkins, Maven, SonarQube, Docker, DockerHub, ArgoCD, Helm, Kubernetes, Prometheus, Grafana, Filebeat, OpenSearch, and Kibana
+# Local DevOps CI/CD Pipeline
 
+A hands-on DevOps learning project that brings together a Java demo application, Jenkins-based CI, Docker image management, Kubernetes deployment and GitOps with ArgoCD.
 
-![Flow Diagram](https://github.com/deepakkr35/devops-demo-project/blob/main/devops-demo-project.gif)
+This repository documents a practical implementation and learning exercise. It should be read alongside the referenced tutorial below; technologies and components should be considered implemented only where configuration and source files are present in the repository.
 
-## Table of Contents
-- [Application Code](#application-code)
-- [Jenkins Pipeline Code](#jenkins-pipeline-code)
-- [ArgoCD Configuration File](#jenkins-server-terraform)
-- [Helm Charts](#helm-charts)
-- [Project Details](#project-details)
+## Project overview
 
-## Application Code
-The `demo-java-app` directory contains the source code for the Demo Java Web Application. Dive into this directory to explore the implementations.
+The workflow explored in this project:
 
-## Jenkins Pipeline Code
-In the `ci/Jenkins` directory, you'll find Jenkins pipeline script. These scripts automate the CI process, ensuring smooth integration of your application.
+```text
+Application source
+      |
+      v
+Jenkins / Maven build
+      |
+      v
+Docker image
+      |
+      v
+Docker Hub
+      |
+      v
+Kubernetes (Minikube)
+      |
+      v
+ArgoCD GitOps
+```
 
-## ArgoCD Configuration File
-Explore the `cd/argocd/argocd-basic.yaml` file to find configuration details of ArgoCD.
+Monitoring and logging tools are also explored through Helm-based deployment.
 
-## Helm charts
-The `helm` directory holds helm charts for deploying applications on Kubernetes.
+## Repository areas
 
-## Project Details
-🛠️ **Tools Explored:**
-- Jenkins, Sonarqube, Terraform, Kubectl, and more for CI/CD setup
-- Helm, Prometheus, and Grafana for Monitoring
-- Filebeat, Elasticsearch and Kibana for Logging 
-- ArgoCD for GitOps practices
+| Path | Purpose |
+|---|---|
+| `demo-java-app/` | Java demo application |
+| `ci/Jenkins/` | Jenkins pipeline scripts |
+| `cd/argocd/argocd-basic.yaml` | ArgoCD application configuration |
+| `helm/` | Helm charts used for Kubernetes deployment and observability |
 
-🚢 **High-Level Overview:**
-- Jenkins deployment on Docker
-- Minikube Cluster creation using Docker as driver
-- Dockerhub repositories for image management
-- Helm charts for efficient monitoring and logging setup
-- GitOps with ArgoCD - the cherry on top!
+## Technologies explored
 
-📈 **The journey covered everything from setting up tools to deploying demo java app, ensuring data persistence, and implementing CI/CD pipelines.**
+- **CI/CD:** Jenkins, Maven
+- **Containers:** Docker, Docker Hub
+- **Orchestration:** Kubernetes, Minikube, kubectl, Helm
+- **GitOps:** ArgoCD
+- **Monitoring:** Prometheus, Grafana
+- **Logging:** Filebeat, Elasticsearch and Kibana
 
-## Getting Started
-To get started with this project, refer to our [comprehensive guide](https://medium.com/@deepakkr35/building-a-devops-ci-cd-pipeline-locally-github-jenkins-maven-sonarqube-docker-dockerhub-ba5cf7d58074) that walks you through detailed steps.
+## Getting started
 
-## Contributing
-We welcome contributions! If you have ideas for enhancements or find any issues, please open a pull request or file an issue.
+Review the configuration files in the repository before running the project. The exact setup depends on the local Jenkins, Docker and Kubernetes environment.
 
-## License
-This project is licensed under the [MIT License](LICENSE).
+## Learning reference and attribution
 
-Happy Coding! 🚀
+The implementation is based on a hands-on learning path and references the following tutorial by Deepak K.:
+
+[Building a DevOps CI/CD Pipeline Locally](https://medium.com/@deepakkr35/building-a-devops-ci-cd-pipeline-locally-github-jenkins-maven-sonarqube-docker-dockerhub-ba5cf7d58074)
+
+The original tutorial and its author are credited as a learning reference.
+
+---
+
+**Focus:** CI/CD fundamentals, containerization, Kubernetes deployment, GitOps and observability.
